@@ -1,0 +1,46 @@
+[
+    {
+        "id": 1,
+        "title": "BA → Montevideo → Colonia → Punta del Este (14-17 days, Culture + Beaches)",
+        "duration": "14-17",
+        "countries": [
+            "Argentina",
+            "Uruguay"
+        ],
+        "focus": [
+            "Culture",
+            "Beaches"
+        ],
+        "overview": "This trip combines vibrant cities and beaches...",
+        "days": [
+            "Day 1-3: Buenos Aires — explore cultural highlights",
+            "Day 4-6: Montevideo — city walk, Mercado del Puerto, beaches",
+            "Day 7-10: Punta del Este — beaches and coastal walks"
+        ],
+        "travel_breakdown": [
+            {
+                "from": "Buenos Aires",
+                "to": "Montevideo",
+                "mode": "Ferry",
+                "time": "3h",
+                "border": "Argentina → Uruguay"
+            }
+        ],
+        "cost_breakdown": [
+            {
+                "section": "Buenos Aires",
+                "accommodation": 120,
+                "transport": 30,
+                "food_activities": 80,
+                "subtotal": 230
+            }
+        ],
+        "resources": [
+            {
+                "purpose": "Transport",
+                "website": "https://www.rome2rio.com",
+                "notes": "Route planning"
+            }
+        ]
+    }
+]

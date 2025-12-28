@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Travel Planner</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+  .section { margin-bottom: 20px; }
+  .hidden { display: none; }
+  .typing { border-right: 2px solid #000; white-space: pre-wrap; animation: blink 0.7s steps(1) infinite; }
+  @keyframes blink { 50% { border-color: transparent; } }
+</style>
+</head>
+<body>
+<h1>AI Travel Planner</h1>
+
+<div class="section">
+  <label for="duration">Duration:</label>
+  <select id="duration">
+    <option value="14-17">14–17 days</option>
+    <option value="17-21">17–21 days</option>
+  </select>
+
+  <label for="focus1">Focus 1:</label>
+  <select id="focus1">
+    <option value="Culture">Culture</option>
+    <option value="City">City</option>
+    <option value="Nature">Nature</option>
+    <option value="Beaches">Beaches</option>
+  </select>
+
+  <label for="focus2">Focus 2:</label>
+  <select id="focus2">
+    <option value="Culture">Culture</option>
+    <option value="City">City</option>
+    <option value="Nature">Nature</option>
+    <option value="Beaches">Beaches</option>
+  </select>
+
+  <button id="generate">Generate Itinerary</button>
+</div>
+
+<div id="itinerary" class="section hidden">
+  <h2 id="title"></h2>
+  <div><strong>Overview:</strong> <div id="overview" class="typing"></div></div>
+  <div><strong>Day-by-Day:</strong> <div id="days" class="typing"></div></div>
+  <div><strong>Travel Breakdown:</strong> <div id="travel" class="typing"></div></div>
+  <div><strong>Cost Breakdown:</strong> <div id="cost" class="typing"></div></div>
+  <div><strong>Resources:</strong> <div id="resources" class="typing"></div></div>
+</div>
+
+<script>
+let itineraries = [];
+
+async function loadJSON() {
+  const res = await fetch('itineraries.json');
+  itineraries = await res.json();
+}
+loadJSON();
+
+function typeText(text, element, speed=20) {
+  element.innerHTML = '';
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function displayItinerary(itinerary) {
+  document.getElementById('itinerary').classList.remove('hidden');
+  document.getElementById('title').innerText = itinerary.title;
+  
+  typeText(itinerary.overview, document.getElementById('overview'));
+  setTimeout(() => typeText(itinerary.days.join('\n'), document.getElementById('days')), 1000);
+  setTimeout(() => {
+    const travelText = itinerary.travel_breakdown.map(t => `${t.from} → ${t.to} (${t.mode}, ${t.time}, ${t.border})`).join('\n');
+    typeText(travelText, document.getElementById('travel'));
+  }, 2000);
+  setTimeout(() => {
+    const costText = itinerary.cost_breakdown.map(c => `${c.section}: Accommodation £${c.accommodation}, Transport £${c.transport}, Food & Activities £${c.food_activities}, Subtotal £${c.subtotal}`).join('\n');
+    typeText(costText, document.getElementById('cost'));
+  }, 3000);
+  setTimeout(() => {
+    const resourcesText = itinerary.resources.map(r => `${r.purpose}: ${r.website} (${r.notes})`).join('\n');
+    typeText(resourcesText, document.getElementById('resources'));
+  }, 4000);
+}
+
+document.getElementById('generate').addEventListener('click', () => {
+  const duration = document.getElementById('duration').value;
+  const focus1 = document.getElementById('focus1').value;
+  const focus2 = document.getElementById('focus2').value;
+
+  const selected = itineraries.find(it => it.duration === duration && it.focus.includes(focus1) && it.focus.includes(focus2));
+  if (selected) {
+    displayItinerary(selected);
+  } else {
+    alert('No matching itinerary found.');
+  }
+});
+</script>
+
+</body>
+</html>
